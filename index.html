@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portafolio profesional de Cristian Ronaldo Aguilar Quispe, enfocado en producción industrial, calidad, mejora continua, Power BI e IA aplicada." />
+  <title>Cristian Ronaldo Aguilar Quispe | Portafolio Profesional</title>
+  <style>
+    :root {
+      --bg: #07110d;
+      --surface: #0d1c16;
+      --panel: #f5f7f2;
+      --ink: #f8fafc;
+      --ink-dark: #15211a;
+      --muted: #b9c7be;
+      --muted-dark: #536258;
+      --line: rgba(255, 255, 255, 0.16);
+      --green: #39d98a;
+      --yellow: #f7c948;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; }
+    img { display: block; width: 100%; }
+
+    .skip-link {
+      position: absolute;
+      left: 16px;
+      top: -80px;
+      z-index: 100;
+      padding: 12px 16px;
+      background: var(--yellow);
+      color: var(--ink-dark);
+      border-radius: 8px;
+      font-weight: 800;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus { top: 16px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 17, 13, 0.92);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 900;
+    }
+
+    .brand-mark {
+      width: 220px;
+      height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .brand-logo-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      object-position: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: calc(100vh - 71px);
+      padding: 72px 24px 48px;
+      background:
+        linear-gradient(90deg, rgba(7, 17, 13, 0.98) 0%, rgba(7, 17, 13, 0.80) 48%, rgba(7, 17, 13, 0.28) 100%),
+        url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80") center/cover;
+      display: flex;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero-content { width: min(720px, 100%); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(57, 217, 138, 0.45);
+      background: rgba(57, 217, 138, 0.12);
+      color: #c9ffe0;
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.02;
+      font-weight: 950;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(30px, 4vw, 42px);
+      line-height: 1.1;
+    }
+
+    h3 {
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .tagline {
+      margin: 24px 0 0;
+      max-width: 690px;
+      color: #dce8df;
+      font-size: clamp(20px, 3vw, 28px);
+      line-height: 1.35;
+      font-weight: 800;
+    }
+
+    .paragraph,
+    .subtitle,
+    .card p,
+    .contact-card p,
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .paragraph {
+      max-width: 680px;
+      margin-top: 18px;
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--ink-dark);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+    }
+
+    .btn-ghost {
+      border-color: rgba(21, 33, 26, 0.18);
+      background: transparent;
+      color: var(--ink-dark);
+    }
+
+    .content { padding: 72px 24px; }
+
+    .light {
+      background: var(--panel);
+      color: var(--ink-dark);
+    }
+
+    .light .subtitle,
+    .light .card p,
+    .light .project-card p { color: var(--muted-dark); }
+
+    .subtitle {
+      max-width: 740px;
+      margin: 12px 0 0;
+    }
+
+    .text-box {
+      margin-top: 28px;
+      max-width: 920px;
+      color: #dce8df;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .grid-3,
+    .grid-2 {
+      display: grid;
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .card,
+    .metric,
+    .project-card,
+    .contact-card,
+    .dashboard-panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .light .card,
+    .light .project-card,
+    .light .contact-card,
+    .light .dashboard-panel,
+    .light .metric {
+      border-color: rgba(21, 33, 26, 0.12);
+      background: #ffffff;
+      box-shadow: 0 18px 44px rgba(21, 33, 26, 0.10);
+    }
+
+    .card,
+    .project-card,
+    .contact-card,
+    .dashboard-panel { padding: 24px; }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(57, 217, 138, 0.12);
+      color: var(--green);
+      margin-bottom: 16px;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .light ul { color: var(--muted-dark); }
+
+    li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.55;
+    }
+
+    .check {
+      color: var(--green);
+      font-weight: 950;
+    }
+
+    .dashboard-shell {
+      margin-top: 34px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-head {
+      min-height: 190px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(7, 17, 13, 0.98), rgba(13, 28, 22, 0.86)),
+        url("https://images.unsplash.com/photo-1497436072909-f5e4be9a4e26?auto=format&fit=crop&w=1200&q=80") center/cover;
+      color: var(--ink);
+    }
+
+    .dashboard-head h3 {
+      max-width: 680px;
+      font-size: clamp(28px, 3.6vw, 52px);
+      letter-spacing: 0;
+    }
+
+    .dashboard-head p {
+      max-width: 680px;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .dashboard-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .summary-item {
+      min-width: 0;
+      min-height: 118px;
+      padding: 18px 20px;
+      display: grid;
+      align-content: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(7, 17, 13, 0.70);
+    }
+
+    .summary-value {
+      display: block;
+      max-width: 100%;
+      color: var(--green);
+      font-size: clamp(28px, 3.1vw, 46px);
+      line-height: 1;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .summary-label {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .dashboard-toolbar {
+      display: grid;
+      grid-template-columns: minmax(260px, 1.25fr) minmax(190px, 0.9fr) minmax(190px, 0.9fr) auto;
+      align-items: end;
+      gap: 18px;
+      padding: 18px 28px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #0a1712;
+    }
+
+    .dashboard-toolbar .btn-ghost {
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
+    .filter-group {
+      min-width: 0;
+      display: grid;
+      gap: 8px;
+      align-items: start;
+    }
+
+    label {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(21, 33, 26, 0.20);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--ink-dark);
+      padding: 13px 14px;
+      font: inherit;
+    }
+
+    select {
+      min-width: 0;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .dashboard-body {
+      padding: 24px 28px 28px;
+      background: var(--surface);
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #10231b;
+      box-shadow: 0 10px 28px rgba(21, 33, 26, 0.10);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: rgba(57, 217, 138, 0.14);
+      color: var(--green);
+      font-weight: 950;
+    }
+
+    .kpi-value {
+      display: flex;
+      align-items: baseline;
+      min-width: 0;
+      margin-top: 16px;
+      color: var(--ink);
+      font-size: clamp(30px, 3.8vw, 48px);
+      line-height: 1;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .kpi-unit {
+      margin-left: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .target-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .target-track {
+      height: 16px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .target-fill {
+      width: var(--progress);
+      height: 100%;
+      border-radius: 8px;
+      background: var(--bar-color, #4f8ff7);
+      transition: width 0.35s ease;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .chart-card {
+      min-height: 360px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #10231b;
+      box-shadow: 0 10px 28px rgba(21, 33, 26, 0.10);
+    }
+
+    .chart-card h4 {
+      margin: 0 0 18px;
+      color: var(--ink);
+      font-size: 24px;
+    }
+
+    .line-chart {
+      height: 230px;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      align-items: end;
+      gap: 10px;
+      padding: 10px 0 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .line-chart::before,
+    .line-chart::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .line-chart::before { top: 35%; }
+    .line-chart::after { top: 68%; }
+
+    .month-group {
+      min-width: 0;
+      height: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .month-bars {
+      height: 100%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .month-bar {
+      width: 12px;
+      height: var(--bar);
+      min-height: 16px;
+      border-radius: 8px 8px 0 0;
+      background: var(--bar-color);
+    }
+
+    .month-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend i {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border-radius: 999px;
+      background: var(--dot);
+    }
+
+    .donut-wrap {
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut {
+      width: min(240px, 76vw);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: conic-gradient(var(--segments));
+      box-shadow: inset 0 0 0 1px rgba(21, 33, 26, 0.08);
+    }
+
+    .donut::after {
+      content: attr(data-center);
+      width: 44%;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #10231b;
+      color: var(--ink);
+      font-weight: 950;
+    }
+
+    .dashboard-note {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-left: 5px solid var(--green);
+      background: rgba(57, 217, 138, 0.10);
+      color: var(--muted);
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .project-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(57, 217, 138, 0.14);
+      color: #1e6d47;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .contact-card {
+      display: grid;
+      gap: 8px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .contact-card:hover,
+    .contact-card:focus-visible {
+      border-color: var(--green);
+      outline: none;
+    }
+
+    .contact-icon {
+      color: var(--green);
+      font-size: 22px;
+      font-weight: 950;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-status {
+      min-height: 24px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    footer {
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .dashboard-head {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dashboard-toolbar .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .grid-2,
+      .dashboard-head,
+      .kpi-strip,
+      .charts-grid,
+      .contact-layout { grid-template-columns: 1fr; }
+
+      .hero {
+        min-height: auto;
+        padding-top: 62px;
+        background:
+          linear-gradient(180deg, rgba(7, 17, 13, 0.98) 0%, rgba(7, 17, 13, 0.82) 72%, rgba(7, 17, 13, 0.72) 100%),
+          url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80") center/cover;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav { padding-inline: 16px; }
+
+      .menu-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 71px 0 auto 0;
+        display: none;
+        grid-template-columns: 1fr;
+        padding: 16px;
+        background: rgba(7, 17, 13, 0.98);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-links.open { display: grid; }
+
+      .nav-links a {
+        padding: 14px;
+        border: 1px solid var(--line);
+      }
+
+      .content { padding: 56px 18px; }
+      .hero { padding-inline: 18px; }
+      .dashboard-head,
+      .dashboard-toolbar,
+      .dashboard-body {
+        padding-inline: 18px;
+      }
+
+      .dashboard-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-item {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        min-height: auto;
+      }
+
+      .bar-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .actions,
+      .dashboard-toolbar,
+      .filter-group {
+        align-items: stretch;
+      }
+
+      .btn,
+      select { width: 100%; }
+
+      .dashboard-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-mark {
+        width: 164px;
+        height: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">
+          <img class="brand-logo-img" src="logo_craq_fiel_recortado.png" alt="CRAQ" />
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#dominio">Áreas</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <span class="badge">Ingeniería Industrial | Producción | Calidad | IA aplicada</span>
+          <h1>Cristian Ronaldo Aguilar Quispe</h1>
+          <p class="tagline">Transformo datos y procesos industriales en decisiones inteligentes.</p>
+          <p class="paragraph">
+            Profesional orientado a la mejora continua, optimización de procesos, control de calidad y digitalización industrial. Trabajo con indicadores KPI, Lean Manufacturing, Power BI y herramientas de inteligencia artificial para elevar la eficiencia operativa.
+          </p>
+          <div class="actions" aria-label="Acciones principales">
+            <a class="btn btn-primary" href="https://wa.me/51960968014?text=Hola%20Cristian,%20vi%20tu%20portafolio%20web%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">Contactar por WhatsApp</a>
+            <a class="btn btn-secondary" href="#dashboard">Ver dashboard</a>
+            <a class="btn btn-secondary" href="mailto:rcristian.aguilar@gmail.com?subject=Contacto%20desde%20portafolio%20web">Enviar correo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="sobre-mi">
+      <div class="container">
+        <h2>Sobre mí</h2>
+        <p class="subtitle">Perfil técnico, operativo y orientado a resultados.</p>
+        <div class="text-box">
+          Soy estudiante de Ingeniería Industrial con experiencia en producción, calidad y mejora continua en empresas manufactureras. He liderado equipos operativos, gestionado indicadores de producción y calidad, y desarrollado propuestas de mejora enfocadas en reducir desperdicios, optimizar tiempos y fortalecer la trazabilidad de procesos.
+          <br><br>
+          Mi enfoque combina pensamiento industrial, análisis de datos y herramientas digitales para convertir problemas operativos en oportunidades de mejora medibles. No persigo hacer más por hacer más; busco producir mejor, con menos desperdicio y más control. La planta no miente, solo hay que saber leerla.
+        </div>
+      </div>
+    </section>
+
+    <section class="content light" id="dashboard">
+      <div class="container">
+        <h2>Dashboard industrial</h2>
+        <p class="subtitle">Panel práctico para presentar indicadores de producción, calidad, mantenimiento y transformación digital con lectura ejecutiva.</p>
+
+        <div class="dashboard-shell">
+          <div class="dashboard-head">
+            <div>
+              <h3 id="dashboardTitle">Producción KPI Dashboard</h3>
+              <p id="dashboardSummary">Seguimiento de productividad, cumplimiento de programa, eficiencia y tiempos muertos en línea.</p>
+            </div>
+            <div class="dashboard-summary" aria-live="polite">
+              <div class="summary-item">
+                <span class="summary-value" id="totalImpact">92%</span>
+                <span class="summary-label" id="totalImpactLabel">cumplimiento</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="savedImpact">-15%</span>
+                <span class="summary-label" id="savedImpactLabel">tiempos muertos</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-value" id="netImpact">84%</span>
+                <span class="summary-label" id="netImpactLabel">OEE referencial</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-toolbar">
+            <div class="filter-group">
+              <label for="companyFilter">Empresa</label>
+              <select id="companyFilter">
+                <option value="anypsa">Anypsa | Pintura en galones</option>
+                <option value="custom">Custom | Sellos hidráulicos</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="periodFilter">Periodo</label>
+              <select id="periodFilter">
+                <option value="2026">2026 acumulado</option>
+                <option value="2025">2025 cierre</option>
+                <option value="trimestre">Último trimestre</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="areaFilter">Área</label>
+              <select id="areaFilter">
+                <option value="produccion">Producción</option>
+                <option value="calidad">Calidad</option>
+                <option value="mantenimiento">Mantenimiento</option>
+                <option value="digital">Transformación digital</option>
+              </select>
+            </div>
+            <button class="btn btn-ghost" type="button" id="resetDashboard">Restablecer vista</button>
+          </div>
+
+          <div class="dashboard-body">
+            <div class="kpi-strip" id="kpiStrip" aria-live="polite"></div>
+
+            <div class="charts-grid">
+              <div class="chart-card">
+                <h4>Evolución mensual</h4>
+                <div class="line-chart" id="trendChart" aria-label="Evolución mensual de indicadores"></div>
+                <div class="legend" id="trendLegend"></div>
+              </div>
+
+              <div class="chart-card">
+                <h4>Distribución por categoría</h4>
+                <div class="donut-wrap">
+                  <div class="donut" id="categoryDonut" data-center="100%"></div>
+                </div>
+                <div class="legend" id="categoryLegend"></div>
+              </div>
+
+              <div class="chart-card">
+                <h4>Distribución por prioridad</h4>
+                <div class="donut-wrap">
+                  <div class="donut" id="priorityDonut" data-center="100%"></div>
+                </div>
+                <div class="legend" id="priorityLegend"></div>
+                <p class="dashboard-note" id="dashboardAction">Prioridad: reforzar balance de línea, control visual diario y análisis de paradas por turno.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="dominio">
+      <div class="container">
+        <h2>Áreas de dominio</h2>
+        <p class="subtitle">Capacidades clave para entornos industriales modernos.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon-box">01</div>
+            <h3>Gestión de Producción</h3>
+            <ul>
+              <li><span class="check">✓</span><span>Programación de producción y seguimiento del cumplimiento diario.</span></li>
+              <li><span class="check">✓</span><span>Control de procesos, coordinación con almacén y lectura de restricciones.</span></li>
+              <li><span class="check">✓</span><span>MRP, planificación operativa y gestión de prioridades en planta.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">02</div>
+            <h3>Calidad y Mejora</h3>
+            <ul>
+              <li><span class="check">✓</span><span>Gestión de producto no conforme y acciones correctivas.</span></li>
+              <li><span class="check">✓</span><span>Análisis causa raíz con Ishikawa, 5 porqués y estándares de control.</span></li>
+              <li><span class="check">✓</span><span>Lean Manufacturing, 5S, Heijunka y reducción de desperdicios.</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon-box">03</div>
+            <h3>Digitalización Industrial</h3>
+            <ul>
+              <li><span class="check">✓</span><span>Dashboards ejecutivos en Power BI y Excel avanzado.</span></li>
+              <li><span class="check">✓</span><span>Automatización de reportes, documentación y seguimiento de KPI.</span></li>
+              <li><span class="check">✓</span><span>IA aplicada para diagnóstico, priorización y soporte a decisiones.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content light" id="proyectos">
+      <div class="container">
+        <h2>Proyectos e impacto</h2>
+        <p class="subtitle">Resultados orientados a eficiencia, calidad y rentabilidad.</p>
+        <div class="grid-2">
+          <article class="project-card">
+            <div class="project-meta"><span class="pill">Producción</span><span class="pill">Lean</span></div>
+            <h3>Reducción de tiempos muertos</h3>
+            <p>Identificación de paradas recurrentes, ordenamiento de causas y propuesta de controles para línea de envasado. Impacto referencial: reducción de 15% en tiempos muertos.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="produccion">Ver KPI de producción</a>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span class="pill">Mantenimiento</span><span class="pill">Prevención</span></div>
+            <h3>Mantenimiento preventivo</h3>
+            <p>Seguimiento de fallas repetitivas, priorización de actividades preventivas y control de disponibilidad de equipos. Impacto referencial: reducción de 20% en fallas.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="mantenimiento">Ver KPI de mantenimiento</a>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span class="pill">Calidad</span><span class="pill">PNC</span></div>
+            <h3>Control de calidad y producto no conforme</h3>
+            <p>Diseño de formatos y controles para registrar productos no conformes, identificar causas raíz y proponer acciones correctivas en producción.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="calidad">Ver KPI de calidad</a>
+          </article>
+          <article class="project-card">
+            <div class="project-meta"><span class="pill">Power BI</span><span class="pill">IA</span></div>
+            <h3>Dashboards de producción</h3>
+            <p>Construcción de indicadores visuales para monitorear productividad, calidad, defectos y tiempos operativos con una narrativa ejecutiva clara.</p>
+            <a class="btn btn-ghost" href="#dashboard" data-area="digital">Ver KPI digital</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="contacto">
+      <div class="container">
+        <h2>Contacto</h2>
+        <p class="subtitle">Disponible para oportunidades en producción, calidad, mejora continua y transformación digital industrial.</p>
+        <div class="contact-layout">
+          <div class="grid-3" style="grid-template-columns: 1fr; margin-top: 0;">
+            <a class="contact-card" href="https://wa.me/51960968014?text=Hola%20Cristian,%20vi%20tu%20portafolio%20web%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener">
+              <span class="contact-icon">WhatsApp</span>
+              <h3>+51 960 968 014</h3>
+              <p>Abre una conversación directa con mensaje inicial.</p>
+            </a>
+            <a class="contact-card" href="mailto:rcristian.aguilar@gmail.com?subject=Contacto%20desde%20portafolio%20web">
+              <span class="contact-icon">Correo</span>
+              <h3>rcristian.aguilar@gmail.com</h3>
+              <p>Envía un correo con asunto listo para contacto profesional.</p>
+            </a>
+            <a class="contact-card" href="https://www.linkedin.com/search/results/all/?keywords=Cristian%20Aguilar%20Quispe" target="_blank" rel="noopener">
+              <span class="contact-icon">LinkedIn</span>
+              <h3>Cristian Aguilar Quispe</h3>
+              <p>Abre una búsqueda directa en LinkedIn hasta colocar el perfil definitivo.</p>
+            </a>
+          </div>
+
+          <form class="dashboard-panel contact-form" id="contactForm">
+            <h3>Mensaje rápido</h3>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Tu nombre" required />
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="Tu correo" required />
+            <textarea id="message" name="message" placeholder="Escribe el mensaje" required></textarea>
+            <button class="btn btn-primary" type="submit">Preparar correo</button>
+            <button class="btn btn-secondary" type="button" id="copyEmail">Copiar correo</button>
+            <p class="form-status" id="formStatus" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Cristian Ronaldo Aguilar Quispe | Ingeniería Industrial, Producción y Tecnología.
+  </footer>
+
+  <script>
+    const dashboardData = {
+      produccion: {
+        title: "Producción KPI Dashboard",
+        summary: "Seguimiento de productividad, cumplimiento de programa, eficiencia y tiempos muertos en línea.",
+        action: "Prioridad: reforzar balance de línea, control visual diario y análisis de paradas por turno.",
+        top: [["92%", "cumplimiento"], ["-15%", "tiempos muertos"], ["84%", "OEE referencial"]],
+        kpis: [
+          { icon: "PR", label: "Producción real", value: "203,194", unit: "unid.", target: "Meta 257K", progress: 79, color: "#3f7ee8" },
+          { icon: "EF", label: "Eficiencia operativa", value: "88", unit: "%", target: "Meta 95%", progress: 88, color: "#18a957" },
+          { icon: "TM", label: "Tiempos muertos", value: "-15", unit: "%", target: "Mejora objetivo 20%", progress: 75, color: "#f5a400" }
+        ],
+        trend: {
+          labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+          series: [
+            { name: "Producción", color: "#5cc95f", values: [74, 82, 79, 88, 91, 86] },
+            { name: "Eficiencia", color: "#2f8f3a", values: [68, 72, 76, 80, 83, 88] },
+            { name: "Paradas", color: "#087a19", values: [42, 38, 35, 31, 29, 27] }
+          ]
+        },
+        category: [["Producción", 50, "#5cc95f"], ["Calidad", 26, "#3d9344"], ["Mermas", 14, "#067b18"], ["Esperas", 10, "#a8d98f"]],
+        priority: [["Alta", 48, "#087a19"], ["Media", 36, "#3d9344"], ["Baja", 16, "#5cc95f"]]
+      },
+      calidad: {
+        title: "Calidad KPI Dashboard",
+        summary: "Control de defectos, producto no conforme, trazabilidad y cierre de acciones correctivas.",
+        action: "Prioridad: estandarizar inspecciones, registrar PNC por lote y cerrar acciones correctivas.",
+        top: [["96%", "registros completos"], ["-12%", "defectos repetitivos"], ["24 h", "tiempo respuesta"]],
+        kpis: [
+          { icon: "PN", label: "Producto conforme", value: "96", unit: "%", target: "Meta 98%", progress: 96, color: "#3f7ee8" },
+          { icon: "DF", label: "Defectos repetitivos", value: "-12", unit: "%", target: "Objetivo 15%", progress: 80, color: "#d90452" },
+          { icon: "AC", label: "Acciones cerradas", value: "+22", unit: "%", target: "Meta mensual", progress: 86, color: "#18a957" }
+        ],
+        trend: {
+          labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+          series: [
+            { name: "Conformidad", color: "#5cc95f", values: [90, 91, 93, 94, 95, 96] },
+            { name: "Trazabilidad", color: "#2f8f3a", values: [80, 84, 86, 90, 94, 96] },
+            { name: "Reprocesos", color: "#087a19", values: [40, 36, 32, 30, 28, 24] }
+          ]
+        },
+        category: [["Conforme", 62, "#5cc95f"], ["Observado", 22, "#3d9344"], ["PNC", 10, "#067b18"], ["Reproceso", 6, "#a8d98f"]],
+        priority: [["Crítica", 28, "#087a19"], ["Correctiva", 44, "#3d9344"], ["Preventiva", 28, "#5cc95f"]]
+      },
+      mantenimiento: {
+        title: "Mantenimiento KPI Dashboard",
+        summary: "Seguimiento de disponibilidad, fallas recurrentes, preventivos y confiabilidad de equipos.",
+        action: "Prioridad: atacar fallas recurrentes, ordenar repuestos críticos y calendarizar preventivos.",
+        top: [["91%", "disponibilidad"], ["-20%", "fallas recurrentes"], ["87%", "preventivos"]],
+        kpis: [
+          { icon: "DI", label: "Disponibilidad", value: "91", unit: "%", target: "Meta 95%", progress: 91, color: "#3f7ee8" },
+          { icon: "FP", label: "Preventivos cumplidos", value: "87", unit: "%", target: "Meta 92%", progress: 87, color: "#18a957" },
+          { icon: "FR", label: "Fallas recurrentes", value: "-20", unit: "%", target: "Objetivo 25%", progress: 80, color: "#d90452" }
+        ],
+        trend: {
+          labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+          series: [
+            { name: "Disponibilidad", color: "#5cc95f", values: [84, 86, 88, 89, 90, 91] },
+            { name: "Preventivo", color: "#2f8f3a", values: [70, 75, 80, 82, 85, 87] },
+            { name: "Fallas", color: "#087a19", values: [45, 42, 38, 34, 31, 28] }
+          ]
+        },
+        category: [["Mecánico", 35, "#5cc95f"], ["Eléctrico", 25, "#3d9344"], ["Ajustes", 22, "#067b18"], ["Lubricación", 18, "#a8d98f"]],
+        priority: [["Crítico", 34, "#087a19"], ["Programado", 48, "#3d9344"], ["Seguimiento", 18, "#5cc95f"]]
+      },
+      digital: {
+        title: "Transformación Digital KPI Dashboard",
+        summary: "Automatización de reportes, visualización de KPI, limpieza de datos y soporte con IA.",
+        action: "Prioridad: conectar datos críticos, reducir reportes manuales y mantener tableros accionables.",
+        top: [["-40%", "tiempo reporte"], ["+30%", "visibilidad KPI"], ["8", "tableros modelo"]],
+        kpis: [
+          { icon: "BI", label: "Tiempo de reporte", value: "-40", unit: "%", target: "Objetivo 45%", progress: 89, color: "#3f7ee8" },
+          { icon: "KP", label: "Visibilidad KPI", value: "+30", unit: "%", target: "Meta 35%", progress: 86, color: "#18a957" },
+          { icon: "IA", label: "Velocidad de análisis", value: "+25", unit: "%", target: "Meta 30%", progress: 83, color: "#f5a400" }
+        ],
+        trend: {
+          labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+          series: [
+            { name: "Automatización", color: "#5cc95f", values: [48, 55, 62, 70, 75, 78] },
+            { name: "Adopción", color: "#2f8f3a", values: [50, 58, 64, 72, 78, 82] },
+            { name: "Manual", color: "#087a19", values: [70, 62, 55, 48, 42, 35] }
+          ]
+        },
+        category: [["Power BI", 42, "#5cc95f"], ["Excel", 24, "#3d9344"], ["IA", 20, "#067b18"], ["Reportes", 14, "#a8d98f"]],
+        priority: [["Automatizar", 40, "#087a19"], ["Medir", 38, "#3d9344"], ["Estandarizar", 22, "#5cc95f"]]
+      }
+    };
+
+    const companyDashboards = {
+      anypsa: {
+        name: "Anypsa",
+        business: "Produccion de pintura en galones",
+        areas: {
+          produccion: {
+            title: "Anypsa | Produccion de pintura en galones",
+            summary: "Control de mezcla, envasado, cumplimiento del plan y rendimiento de galones terminados por turno.",
+            action: "Prioridad: controlar tiempos de mezcla, disponibilidad de envases, cambio de color y balance de la linea de envasado.",
+            top: [["18,420", "galones producidos"], ["94%", "cumplimiento del plan"], ["-8%", "merma de pintura"]],
+            kpis: [
+              { icon: "GL", label: "Galones terminados", value: "18,420", unit: "gal", target: "Meta 20K", progress: 92, color: "#39d98a" },
+              { icon: "LT", label: "Litros reprocesados", value: "-8", unit: "%", target: "Objetivo 10%", progress: 80, color: "#f7c948" },
+              { icon: "EV", label: "Eficiencia de envasado", value: "89", unit: "%", target: "Meta 95%", progress: 89, color: "#5cc8ff" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Galones", color: "#39d98a", values: [72, 78, 81, 86, 92, 89] },
+                { name: "Envasado", color: "#5cc8ff", values: [68, 75, 79, 82, 87, 89] },
+                { name: "Merma", color: "#f7c948", values: [36, 32, 30, 27, 25, 22] }
+              ]
+            },
+            category: [["Latex", 42, "#39d98a"], ["Esmalte", 24, "#5cc8ff"], ["Base", 20, "#f7c948"], ["Otros", 14, "#ff7369"]],
+            priority: [["Mezcla", 36, "#39d98a"], ["Envasado", 34, "#5cc8ff"], ["Almacen", 18, "#f7c948"], ["Calidad", 12, "#ff7369"]]
+          },
+          calidad: {
+            title: "Anypsa | Calidad de pintura",
+            summary: "Seguimiento de viscosidad, tono, lote liberado, producto no conforme y reprocesos.",
+            action: "Prioridad: estandarizar pruebas de viscosidad, control de tono y liberacion por lote antes del envasado.",
+            top: [["97%", "lotes liberados"], ["-11%", "reprocesos"], ["98%", "trazabilidad"]],
+            kpis: [
+              { icon: "VS", label: "Viscosidad conforme", value: "97", unit: "%", target: "Meta 98%", progress: 97, color: "#39d98a" },
+              { icon: "TN", label: "Coincidencia de tono", value: "95", unit: "%", target: "Meta 97%", progress: 95, color: "#5cc8ff" },
+              { icon: "PN", label: "Producto no conforme", value: "-11", unit: "%", target: "Objetivo 12%", progress: 92, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Lotes OK", color: "#39d98a", values: [90, 92, 93, 95, 96, 97] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [84, 88, 91, 94, 96, 98] },
+                { name: "Reproceso", color: "#f7c948", values: [34, 31, 28, 26, 23, 20] }
+              ]
+            },
+            category: [["Viscosidad", 34, "#39d98a"], ["Color", 28, "#5cc8ff"], ["Sedimentos", 20, "#f7c948"], ["Envase", 18, "#ff7369"]],
+            priority: [["Critico", 26, "#ff7369"], ["Correctivo", 44, "#f7c948"], ["Preventivo", 30, "#39d98a"]]
+          },
+          mantenimiento: {
+            title: "Anypsa | Mantenimiento de planta",
+            summary: "Disponibilidad de mezcladoras, molinos, compresores y linea de envasado.",
+            action: "Prioridad: prevenir paradas en mezcladoras, revisar sellos de bombas y controlar repuestos de llenadoras.",
+            top: [["91%", "disponibilidad"], ["86%", "preventivos"], ["-18%", "paradas"]],
+            kpis: [
+              { icon: "MX", label: "Mezcladoras disponibles", value: "91", unit: "%", target: "Meta 95%", progress: 91, color: "#39d98a" },
+              { icon: "PV", label: "Preventivos cumplidos", value: "86", unit: "%", target: "Meta 92%", progress: 86, color: "#5cc8ff" },
+              { icon: "PR", label: "Paradas no planificadas", value: "-18", unit: "%", target: "Objetivo 20%", progress: 90, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Disponibilidad", color: "#39d98a", values: [82, 84, 87, 88, 90, 91] },
+                { name: "Preventivo", color: "#5cc8ff", values: [70, 74, 78, 81, 84, 86] },
+                { name: "Paradas", color: "#f7c948", values: [42, 38, 35, 31, 28, 24] }
+              ]
+            },
+            category: [["Mezcladoras", 35, "#39d98a"], ["Llenadoras", 28, "#5cc8ff"], ["Bombas", 22, "#f7c948"], ["Compresor", 15, "#ff7369"]],
+            priority: [["Alta", 38, "#ff7369"], ["Media", 42, "#f7c948"], ["Baja", 20, "#39d98a"]]
+          },
+          digital: {
+            title: "Anypsa | Dashboard de planta",
+            summary: "Digitalizacion de reportes de produccion, calidad por lote y seguimiento de mermas.",
+            action: "Prioridad: conectar produccion diaria, consumos de materia prima y liberacion de calidad en un tablero unico.",
+            top: [["-35%", "tiempo reporte"], ["8", "KPI clave"], ["+28%", "visibilidad"]],
+            kpis: [
+              { icon: "BI", label: "Reportes automatizados", value: "-35", unit: "%", target: "Objetivo 40%", progress: 88, color: "#39d98a" },
+              { icon: "MP", label: "Materia prima trazada", value: "93", unit: "%", target: "Meta 96%", progress: 93, color: "#5cc8ff" },
+              { icon: "IA", label: "Alertas de merma", value: "12", unit: "reglas", target: "Tablero activo", progress: 84, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Automatizacion", color: "#39d98a", values: [50, 58, 64, 72, 80, 88] },
+                { name: "Datos limpios", color: "#5cc8ff", values: [60, 66, 72, 78, 84, 90] },
+                { name: "Manual", color: "#f7c948", values: [72, 64, 55, 48, 39, 32] }
+              ]
+            },
+            category: [["Produccion", 38, "#39d98a"], ["Calidad", 26, "#5cc8ff"], ["Almacen", 22, "#f7c948"], ["Merma", 14, "#ff7369"]],
+            priority: [["Automatizar", 42, "#39d98a"], ["Medir", 34, "#5cc8ff"], ["Estandarizar", 24, "#f7c948"]]
+          }
+        }
+      },
+      custom: {
+        name: "Custom",
+        business: "Produccion de sellos hidraulicos",
+        areas: {
+          produccion: {
+            title: "Custom | Produccion de sellos hidraulicos",
+            summary: "Control de ordenes de fabricacion, mecanizado, corte, acabado y despacho de sellos hidraulicos.",
+            action: "Prioridad: reducir esperas entre mecanizado y acabado, controlar medidas criticas y programar por urgencia de OT.",
+            top: [["7,860", "sellos producidos"], ["90%", "cumplimiento OT"], ["-9%", "scrap"]],
+            kpis: [
+              { icon: "OT", label: "Ordenes completadas", value: "90", unit: "%", target: "Meta 95%", progress: 90, color: "#39d98a" },
+              { icon: "SH", label: "Sellos terminados", value: "7,860", unit: "und.", target: "Meta 8.5K", progress: 92, color: "#5cc8ff" },
+              { icon: "SC", label: "Scrap de material", value: "-9", unit: "%", target: "Objetivo 12%", progress: 75, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Sellos", color: "#39d98a", values: [70, 75, 78, 82, 88, 90] },
+                { name: "OT", color: "#5cc8ff", values: [66, 70, 76, 80, 86, 90] },
+                { name: "Scrap", color: "#f7c948", values: [38, 35, 33, 29, 27, 24] }
+              ]
+            },
+            category: [["PU", 36, "#39d98a"], ["NBR", 26, "#5cc8ff"], ["PTFE", 22, "#f7c948"], ["Viton", 16, "#ff7369"]],
+            priority: [["Mecanizado", 40, "#39d98a"], ["Acabado", 28, "#5cc8ff"], ["Inspeccion", 20, "#f7c948"], ["Despacho", 12, "#ff7369"]]
+          },
+          calidad: {
+            title: "Custom | Calidad dimensional",
+            summary: "Control de tolerancias, dureza, acabado superficial y conformidad por orden de trabajo.",
+            action: "Prioridad: verificar medidas criticas, registrar rechazo por causa y bloquear piezas fuera de tolerancia.",
+            top: [["96%", "conformidad"], ["-13%", "rechazos"], ["98%", "trazabilidad OT"]],
+            kpis: [
+              { icon: "TD", label: "Tolerancia dimensional", value: "96", unit: "%", target: "Meta 98%", progress: 96, color: "#39d98a" },
+              { icon: "DR", label: "Dureza registrada", value: "94", unit: "%", target: "Meta 96%", progress: 94, color: "#5cc8ff" },
+              { icon: "RJ", label: "Rechazo por acabado", value: "-13", unit: "%", target: "Objetivo 15%", progress: 87, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Conformidad", color: "#39d98a", values: [90, 91, 92, 94, 95, 96] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [86, 89, 91, 94, 96, 98] },
+                { name: "Rechazo", color: "#f7c948", values: [36, 34, 31, 28, 25, 22] }
+              ]
+            },
+            category: [["Medida", 38, "#39d98a"], ["Dureza", 24, "#5cc8ff"], ["Acabado", 24, "#f7c948"], ["Material", 14, "#ff7369"]],
+            priority: [["Critico", 30, "#ff7369"], ["Correctivo", 42, "#f7c948"], ["Preventivo", 28, "#39d98a"]]
+          },
+          mantenimiento: {
+            title: "Custom | Mantenimiento de equipos",
+            summary: "Disponibilidad de tornos, CNC, herramientas de corte y equipos de medicion.",
+            action: "Prioridad: controlar desgaste de herramientas, calibrar instrumentos y prevenir paradas de torno CNC.",
+            top: [["93%", "disponibilidad"], ["88%", "preventivos"], ["-16%", "fallas"]],
+            kpis: [
+              { icon: "CN", label: "Disponibilidad CNC", value: "93", unit: "%", target: "Meta 96%", progress: 93, color: "#39d98a" },
+              { icon: "HT", label: "Herramientas controladas", value: "88", unit: "%", target: "Meta 92%", progress: 88, color: "#5cc8ff" },
+              { icon: "CL", label: "Calibraciones al dia", value: "95", unit: "%", target: "Meta 98%", progress: 95, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Disponibilidad", color: "#39d98a", values: [86, 88, 89, 90, 92, 93] },
+                { name: "Preventivo", color: "#5cc8ff", values: [72, 76, 80, 83, 86, 88] },
+                { name: "Fallas", color: "#f7c948", values: [39, 36, 34, 31, 27, 24] }
+              ]
+            },
+            category: [["CNC", 38, "#39d98a"], ["Torno", 28, "#5cc8ff"], ["Corte", 20, "#f7c948"], ["Medicion", 14, "#ff7369"]],
+            priority: [["Alta", 32, "#ff7369"], ["Media", 44, "#f7c948"], ["Baja", 24, "#39d98a"]]
+          },
+          digital: {
+            title: "Custom | Trazabilidad digital de OT",
+            summary: "Seguimiento de ordenes, tiempos por proceso, scrap, inspeccion y despacho.",
+            action: "Prioridad: digitalizar OT, registrar tiempos reales por estacion y visualizar cuellos de botella.",
+            top: [["-32%", "tiempo reporte"], ["+26%", "visibilidad OT"], ["10", "KPI operativos"]],
+            kpis: [
+              { icon: "OT", label: "OT digitalizadas", value: "91", unit: "%", target: "Meta 95%", progress: 91, color: "#39d98a" },
+              { icon: "TR", label: "Tiempo trazado", value: "86", unit: "%", target: "Meta 90%", progress: 86, color: "#5cc8ff" },
+              { icon: "BI", label: "Reportes manuales", value: "-32", unit: "%", target: "Objetivo 40%", progress: 80, color: "#f7c948" }
+            ],
+            trend: {
+              labels: ["Ene", "Feb", "Mar", "Abr", "May", "Jun"],
+              series: [
+                { name: "Digital", color: "#39d98a", values: [46, 54, 62, 71, 82, 91] },
+                { name: "Trazabilidad", color: "#5cc8ff", values: [55, 62, 68, 74, 80, 86] },
+                { name: "Manual", color: "#f7c948", values: [74, 68, 58, 50, 42, 35] }
+              ]
+            },
+            category: [["OT", 40, "#39d98a"], ["Produccion", 26, "#5cc8ff"], ["Calidad", 22, "#f7c948"], ["Despacho", 12, "#ff7369"]],
+            priority: [["Automatizar", 44, "#39d98a"], ["Medir", 34, "#5cc8ff"], ["Estandarizar", 22, "#f7c948"]]
+          }
+        }
+      }
+    };
+
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#navLinks");
+    const companyFilter = document.querySelector("#companyFilter");
+    const areaFilter = document.querySelector("#areaFilter");
+    const periodFilter = document.querySelector("#periodFilter");
+    const ids = {
+      title: document.querySelector("#dashboardTitle"),
+      summary: document.querySelector("#dashboardSummary"),
+      action: document.querySelector("#dashboardAction"),
+      topValues: [document.querySelector("#totalImpact"), document.querySelector("#savedImpact"), document.querySelector("#netImpact")],
+      topLabels: [document.querySelector("#totalImpactLabel"), document.querySelector("#savedImpactLabel"), document.querySelector("#netImpactLabel")],
+      kpiStrip: document.querySelector("#kpiStrip"),
+      trendChart: document.querySelector("#trendChart"),
+      trendLegend: document.querySelector("#trendLegend"),
+      categoryDonut: document.querySelector("#categoryDonut"),
+      categoryLegend: document.querySelector("#categoryLegend"),
+      priorityDonut: document.querySelector("#priorityDonut"),
+      priorityLegend: document.querySelector("#priorityLegend")
+    };
+
+    function toggleMenu() {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    }
+
+    function closeMenu() {
+      navLinks.classList.remove("open");
+      document.body.classList.remove("menu-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }
+
+    function periodFactor(period) {
+      if (period === "2025") return 0.92;
+      if (period === "trimestre") return 0.82;
+      return 1;
+    }
+
+    function formatDonutSegments(items) {
+      let start = 0;
+      return items.map((item) => {
+        const end = start + item[1];
+        const segment = `${item[2]} ${start}% ${end}%`;
+        start = end;
+        return segment;
+      }).join(", ");
+    }
+
+    function renderLegend(container, items) {
+      container.innerHTML = items.map((item) => {
+        const value = item[1] === "" ? "" : ` ${item[1]}%`;
+        return `<span><i style="--dot:${item[2]}"></i>${item[0]}${value}</span>`;
+      }).join("");
+    }
+
+    function renderDashboard(area) {
+      const company = companyDashboards[companyFilter.value] || companyDashboards.anypsa;
+      const data = company.areas[area] || company.areas.produccion;
+      const factor = periodFactor(periodFilter.value);
+      ids.title.textContent = data.title;
+      ids.summary.textContent = data.summary;
+      ids.action.textContent = data.action;
+
+      data.top.forEach((item, index) => {
+        ids.topValues[index].textContent = item[0];
+        ids.topLabels[index].textContent = item[1];
+      });
+
+      ids.kpiStrip.innerHTML = data.kpis.map((kpi) => `
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span>${kpi.label}</span>
+            <span class="kpi-icon">${kpi.icon}</span>
+          </div>
+          <div class="kpi-value">${kpi.value}<span class="kpi-unit">${kpi.unit}</span></div>
+          <div class="target-row">
+            <span class="target-track"><span class="target-fill" style="--progress: ${kpi.progress}%; --bar-color: ${kpi.color};"></span></span>
+            <span>${kpi.target}</span>
+          </div>
+        </div>
+      `).join("");
+
+      ids.trendChart.innerHTML = data.trend.labels.map((label, index) => `
+        <div class="month-group">
+          <div class="month-bars">
+            ${data.trend.series.map((serie) => {
+              const value = Math.max(12, Math.round(serie.values[index] * factor));
+              return `<span class="month-bar" style="--bar: ${value}%; --bar-color: ${serie.color};" title="${serie.name}: ${value}%"></span>`;
+            }).join("")}
+          </div>
+          <span class="month-label">${label}</span>
+        </div>
+      `).join("");
+
+      renderLegend(ids.trendLegend, data.trend.series.map((serie) => [serie.name, "", serie.color]));
+      ids.categoryDonut.style.setProperty("--segments", formatDonutSegments(data.category));
+      ids.priorityDonut.style.setProperty("--segments", formatDonutSegments(data.priority));
+      renderLegend(ids.categoryLegend, data.category);
+      renderLegend(ids.priorityLegend, data.priority);
+    }
+
+    menuToggle.addEventListener("click", toggleMenu);
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    companyFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+    areaFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+    periodFilter.addEventListener("change", () => renderDashboard(areaFilter.value));
+
+    document.querySelector("#resetDashboard").addEventListener("click", () => {
+      companyFilter.value = "anypsa";
+      areaFilter.value = "produccion";
+      periodFilter.value = "2026";
+      renderDashboard("produccion");
+    });
+
+    document.querySelectorAll("[data-area]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const area = button.getAttribute("data-area");
+        areaFilter.value = area;
+        renderDashboard(area);
+      });
+    });
+
+    document.querySelector("#copyEmail").addEventListener("click", async () => {
+      const email = "rcristian.aguilar@gmail.com";
+      const status = document.querySelector("#formStatus");
+      try {
+        await navigator.clipboard.writeText(email);
+        status.textContent = "Correo copiado al portapapeles.";
+      } catch (error) {
+        status.textContent = "Correo: " + email;
+      }
+    });
+
+    document.querySelector("#contactForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.querySelector("#name").value.trim();
+      const email = document.querySelector("#email").value.trim();
+      const message = document.querySelector("#message").value.trim();
+      const subject = encodeURIComponent("Contacto desde portafolio web");
+      const body = encodeURIComponent(`Hola Cristian,\n\n${message}\n\nNombre: ${name}\nCorreo: ${email}`);
+      window.location.href = `mailto:rcristian.aguilar@gmail.com?subject=${subject}&body=${body}`;
+      document.querySelector("#formStatus").textContent = "Abriendo tu cliente de correo.";
+    });
+
+    renderDashboard("produccion");
+  </script>
+</body>
+</html>
